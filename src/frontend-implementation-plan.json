@@ -1,0 +1,133 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Security-code ($sign) access flow for viewing registration details (no admin/principal)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Replace the header’s admin login entry with a “$sign” button that opens a security-code dialog without requiring Internet Identity.",
+      "acceptanceCriteria": [
+        "Header top-left shows a button labeled \"$sign\" (or \"$ sign\"), not \"Admin Login\".",
+        "Clicking the button opens a dialog prompting for a security code.",
+        "The dialog and button work even if the user is not logged in with Internet Identity."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminSignButton.tsx",
+          "operation": "modify",
+          "description": "Replace the current admin login trigger UI with a \"$sign\" button that opens a security-code dialog (no Internet Identity checks). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminTokenDialog.tsx",
+          "operation": "modify",
+          "description": "Convert the existing admin-token dialog into a security-code dialog UI (labeling, validation messages in English, no Internet Identity requirement, and callbacks suitable for the $sign flow). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Ensure the header top-left uses the updated \"$sign\" button behavior and does not display any admin-login wording. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Verify a static security code (000079) on the frontend; unlock access for the current session and route to the protected details view, otherwise show an English error and stay put.",
+      "acceptanceCriteria": [
+        "Entering \"000079\" unlocks access to the details view within the current session.",
+        "Entering an incorrect code shows an English error (e.g., \"Access denied: invalid security code\").",
+        "No Internet Identity principal/admin state is checked or required for this access flow."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add session-scoped state for security-code access (persist in sessionStorage) and add a new view mode for the protected details view; wire \"$sign\" success to navigate there without any admin/principal checks. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/urlParams.ts",
+          "operation": "modify",
+          "description": "Add or reuse helpers to store/read/clear a session-scoped flag (or stored security code) for the $sign unlock so access persists across in-app navigation within the same session. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminTokenDialog.tsx",
+          "operation": "modify",
+          "description": "Implement static-code verification for \"000079\" in the dialog; on success, call back to App to set session unlock + navigate; on failure, show an English error containing \"Access denied\" and do not navigate. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create a protected details view showing total team registrations and a list including WhatsApp number, player UIDs, and payment screenshot preview using existing viewer behavior.",
+      "acceptanceCriteria": [
+        "Details view displays a visible total count of registered teams.",
+        "Each registration entry shows team name, WhatsApp number, player UIDs, and a way to view the payment screenshot image.",
+        "Payment screenshot opens in a larger preview (dialog or equivalent) similar to the existing table behavior.",
+        "If there are zero registrations, the view shows an English empty-state message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/details/RegistrationDetailsView.tsx",
+          "operation": "create",
+          "description": "Create a protected details view component that renders the total registrations count and the list using the existing RegistrationTable screenshot preview behavior (dialog-based preview). Note: screenshot URLs come from blob-storage ExternalBlob.getDirectURL(); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/RegistrationTable.tsx",
+          "operation": "modify",
+          "description": "Adjust any labels/empty-state text if needed to ensure English messaging and compatibility when used by the new details view (keep screenshot preview behavior consistent). Note: uses blob-storage ExternalBlob.getDirectURL(); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new RegistrationDetailsView into the app flow (render when the new details view mode is active and when session unlock is present). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Fetch registrations for the details view via a React Query hook calling the backend security-code query, with loading/error states and English “Access denied” errors.",
+      "acceptanceCriteria": [
+        "When navigating to the details view after entering a correct code, the app fetches registrations using the new backend query and renders them.",
+        "While fetching, the UI shows a loading indicator.",
+        "If the backend rejects due to invalid/missing code, the UI shows an English error message that includes \"Access denied\"."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a new React Query hook to fetch registrations via the backend security-code method (getAllRegistrationsWithSecurityCode), mapping Unauthorized-style failures to an English error including \"Access denied\". Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/details/RegistrationDetailsView.tsx",
+          "operation": "modify",
+          "description": "Use the new React Query hook to load registrations using the session-provided security code; render loading indicator, error alert, empty state, total count, and list. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Remove/disable admin/principal-based routing for viewing all registrations so access is only via the “$sign” security-code flow; keep registration submission Internet Identity-based.",
+      "acceptanceCriteria": [
+        "The app no longer routes users to the existing \"Admin Dashboard\" view via an admin-authenticated flag.",
+        "No UI element asks the user to \"sign in with Internet Identity before using Admin Login\" for the \"$sign\" flow.",
+        "Team registration submission flow still works as before for authenticated users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the admin-authenticated routing/view mode for AdminDashboard and replace it with the $sign security-code gated details view flow; keep the existing Internet Identity-based registration wizard behavior intact. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Ensure this admin-only view is no longer referenced by the main UI flow; optionally adjust copy to avoid implying it is accessible via admin routing (do not add new navigation to it). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminTokenDialog.tsx",
+          "operation": "modify",
+          "description": "Remove any Internet Identity gating copy/logic from the dialog (e.g., \"Please sign in with Internet Identity before using Admin Login\") so the $sign flow is independent of principal/admin state. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-current-admin-login-entry-point-in-the-top-left-header-with-a-sign-button-that-opens-a-security-code-dialog-no-internet-identity-requirement-for-this-dialog",
+      "featureTitle": "Replace the current admin login entry point in the top-left header with a \"$sign\" button that opens a security-code dialog (no Internet Identity requirement for this dialog).",
+      "files": [
+        "frontend/src/components/admin/AdminSignButton.tsx",
+        "frontend/src/components/admin/AdminTokenDialog.tsx",
+        "frontend/src/components/layout/AppLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-security-code-verification-using-the-static-security-code-000079-on-correct-code-entry-navigate-to-a-protected-details-view-on-incorrect-entry-show-an-english-error-message-and-do-not-navigate",
+      "featureTitle": "Implement security-code verification using the static security code \"000079\". On correct code entry, navigate to a protected details view; on incorrect entry, show an English error message and do not navigate.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AdminTokenDialog.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-new-protected-details-page-view-that-shows-1-total-number-of-teams-registered-and-2-a-list-of-registrations-including-whatsapp-number-player-uids-and-payment-screenshot-preview-using-the-existing-screenshot-viewer-behavior",
+      "featureTitle": "Create a new protected details page/view that shows: (1) total number of teams registered, and (2) a list of registrations including WhatsApp number, player UIDs, and payment screenshot preview (using the existing screenshot viewer behavior).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/details/RegistrationDetailsView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-the-frontend-details-view-to-the-new-backend-security-code-registrations-query-via-a-react-query-hook-with-loading-and-error-states-ensure-that-the-access-denied-error-from-the-backend-is-displayed-in-english",
+      "featureTitle": "Wire the frontend details view to the new backend security-code registrations query via a React Query hook, with loading and error states. Ensure that the \"Access denied\" error from the backend is displayed in English.",
+      "files": [
+        "frontend/src/components/details/RegistrationDetailsView.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-disable-the-existing-admin-principal-based-routing-for-viewing-all-registrations-in-the-main-ui-so-that-the-only-way-to-view-all-registrations-is-via-the-sign-security-code-flow-registration-submission-can-remain-internet-identity-based",
+      "featureTitle": "Remove/disable the existing admin/principal-based routing for viewing all registrations in the main UI, so that the only way to view all registrations is via the \"$sign\" security-code flow (registration submission can remain Internet Identity-based).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AdminTokenDialog.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

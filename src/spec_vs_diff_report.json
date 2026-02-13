@@ -1,0 +1,72 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T20:42:03.635Z",
+  "summary": "Most of the $sign security-code flow is implemented: a new $sign header button opens a security-code dialog, session-scoped access is stored in sessionStorage, a new details view exists, and a React Query hook calls a new backend method name for security-code–gated registration fetches. However, the diff does not conclusively implement/verify the backend security-code authorization logic (truncated), does not show an explicit empty-state UI when there are zero registrations, and does not clearly remove/disable the existing admin/principal-based registrations viewing flow (admin token dialog/hooks still present; existing admin endpoint remains).",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Backend query method must return all registrations only when provided security code matches \"000079\"; otherwise trap with an Unauthorized/Access denied message; must not require admin privileges or use authenticateAdmin.",
+      "reason": "backend/main.mo shows the start of getAllRegistrationsWithSecurityCode but the implementation is truncated, so the diff summary does not provide evidence that it (a) checks the provided code, (b) traps with an error containing \"Unauthorized\"/\"Access denied\" on mismatch, and (c) avoids admin permission checks/authenticateAdmin.",
+      "evidence": [
+        "backend/main.mo (truncated at getAllRegistrationsWithSecurityCode)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "If there are zero registrations, the details view shows an English empty-state message.",
+      "reason": "RegistrationDetailsView always renders the count and then renders RegistrationTable with an empty array when there are no registrations; no explicit empty-state message is shown in this component based on registrations length.",
+      "evidence": [
+        "frontend/src/components/details/RegistrationDetailsView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Remove/disable existing admin/principal-based routing for viewing all registrations so the only way to view all registrations is via the $sign security-code flow.",
+      "reason": "The diff still includes admin/principal-based mechanisms for viewing registrations (e.g., getAllRegistrations requiring #admin and an admin-auth hook/useAuthenticateAdmin and AdminTokenDialog). The summary does not show removal/disablement of the existing Admin Dashboard route/view or its entry points beyond adding the $sign button.",
+      "evidence": [
+        "backend/main.mo (getAllRegistrations still enforces #admin)",
+        "frontend/src/hooks/useQueries.ts (useGetAllRegistrations, useAuthenticateAdmin, useIsCallerAdmin)",
+        "frontend/src/components/admin/AdminTokenDialog.tsx (still present)",
+        "frontend-file-summaries.txt (mentions AdminDashboard.tsx still exists)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "SessionStorage-based access flag (SECURITY_ACCESS_KEY) controlling view mode and details access.",
+      "reason": "REQ-2 allows session-only unlock, but does not require a specific persistence mechanism; sessionStorage gating is an extra implementation detail not explicitly requested.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Simulated 500ms verification delay and \"Verifying...\" loading UX in the security code dialog.",
+      "reason": "Not requested; UI/UX embellishment beyond the requirements.",
+      "evidence": [
+        "frontend/src/components/admin/SecurityCodeDialog.tsx"
+      ]
+    },
+    {
+      "description": "Continued support for admin-token authentication flow (AdminTokenDialog, useAuthenticateAdmin, useIsCallerAdmin) and admin-only registrations hook (useGetAllRegistrations).",
+      "reason": "Non-goal/REQ-6 suggests removing or disabling admin/principal-based routing for viewing registrations; keeping and maintaining these admin flows is not requested for this change.",
+      "evidence": [
+        "frontend/src/components/admin/AdminTokenDialog.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AdminSignButton.tsx",
+    "frontend/src/components/admin/AdminTokenDialog.tsx",
+    "frontend/src/components/admin/SecurityCodeDialog.tsx",
+    "frontend/src/components/details/RegistrationDetailsView.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "project_state.json"
+  ]
+}

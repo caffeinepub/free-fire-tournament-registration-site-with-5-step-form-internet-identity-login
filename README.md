@@ -1,2 +1,3 @@
-# free-fire-tournament-registration-site-with-5-step-form-internet-identity-login
-Exported from Caffeine project: Add $sign security-code button to view registration details without admin/principal
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

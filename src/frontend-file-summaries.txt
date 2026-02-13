@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component managing view states (landing, registration, details) with session-based security code access flow, no admin authentication required for viewing details.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including team registration, fetching registrations with security code, admin status checks, user profile management, and admin authentication with proper error handling and cache invalidation.",
+  "frontend/src/hooks/useGetCallerUserProfile.ts": "Custom hook to fetch the current user's profile with proper loading state handling to prevent modal flash.",
+  "frontend/src/components/auth/LoginButton.tsx": "Reusable authentication button component handling Internet Identity login/logout with loading states.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog for first-time user profile setup requiring display name entry.",
+  "frontend/src/components/layout/AppLayout.tsx": "Shared layout wrapper providing consistent header with $sign button, main content area, and footer with attribution.",
+  "frontend/src/components/admin/AdminSignButton.tsx": "Security access button component displaying \"$sign\" with dollar icon that opens the security code verification dialog.",
+  "frontend/src/components/admin/AdminTokenDialog.tsx": "Modal dialog for admin token verification that calls the backend authenticateAdmin method, includes Internet Identity sign-in guard, and displays clear error messages for authentication failures.",
+  "frontend/src/components/admin/AdminDashboard.tsx": "Admin dashboard view displaying registration count and list of all team registrations.",
+  "frontend/src/components/admin/RegistrationTable.tsx": "Table component rendering all team registrations with expandable payment screenshot viewer.",
+  "frontend/src/components/registration/RegistrationWizard.tsx": "Five-step registration wizard managing form state, validation, and submission flow.",
+  "frontend/src/components/registration/steps/StepTeamName.tsx": "Step 1 component for team name input with validation.",
+  "frontend/src/components/registration/steps/StepPlayerUIDs.tsx": "Step 2 component for entering exactly 4 player UIDs with validation.",
+  "frontend/src/components/registration/steps/StepBasicInfo.tsx": "Step 3 component for WhatsApp number and Gmail ID with email format validation.",
+  "frontend/src/components/registration/steps/StepPaymentMethod.tsx": "Step 4 component for payment method selection (Paytm/GPay/PhonePe) and QR code display.",
+  "frontend/src/components/registration/steps/StepPaymentScreenshot.tsx": "Step 5 component for payment screenshot upload with image preview and file type validation.",
+  "frontend/src/components/registration/RegistrationReview.tsx": "Final review screen showing all entered data before submission with edit capability.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using orange/red primary palette for Free Fire tournament theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme matching the orange/red color scheme.",
+  "frontend/src/components/admin/SecurityCodeDialog.tsx": "Modal dialog for security code verification that validates the static code \"000079\" on the frontend without requiring Internet Identity or backend authentication.",
+  "frontend/src/components/details/RegistrationDetailsView.tsx": "Protected details view component displaying total registration count and list of all team registrations using the security-code backend query."
+}

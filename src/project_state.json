@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Add a $sign button that opens a security-code protected details view for team registration and payment info (no admin/principal flow).",
+  "architectural_notes": [
+    "Replace admin/principal-based authorization with a simple security-code gate for viewing registration/payment details."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-replace-the-current-admin-login-entry-point-in-the-top-left-header-with-a-sign-button-that-opens-a-security-code-dialog-no-internet-identity-requirement-for-this-dialog",
+      "title": "Replace the current admin login entry point in the top-left header with a \"$sign\" button that opens a security-code dialog (no Internet Identity requirement for this dialog).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-security-code-verification-using-the-static-security-code-000079-on-correct-code-entry-navigate-to-a-protected-details-view-on-incorrect-entry-show-an-english-error-message-and-do-not-navigate",
+      "title": "Implement security-code verification using the static security code \"000079\". On correct code entry, navigate to a protected details view; on incorrect entry, show an English error message and do not navigate.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-protected-details-page-view-that-shows-1-total-number-of-teams-registered-and-2-a-list-of-registrations-including-whatsapp-number-player-uids-and-payment-screenshot-preview-using-the-existing-screenshot-viewer-behavior",
+      "title": "Create a new protected details page/view that shows: (1) total number of teams registered, and (2) a list of registrations including WhatsApp number, player UIDs, and payment screenshot preview (using the existing screenshot viewer behavior).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-frontend-details-view-to-the-new-backend-security-code-registrations-query-via-a-react-query-hook-with-loading-and-error-states-ensure-that-the-access-denied-error-from-the-backend-is-displayed-in-english",
+      "title": "Wire the frontend details view to the new backend security-code registrations query via a React Query hook, with loading and error states. Ensure that the \"Access denied\" error from the backend is displayed in English.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-disable-the-existing-admin-principal-based-routing-for-viewing-all-registrations-in-the-main-ui-so-that-the-only-way-to-view-all-registrations-is-via-the-sign-security-code-flow-registration-submission-can-remain-internet-identity-based",
+      "title": "Remove/disable the existing admin/principal-based routing for viewing all registrations in the main UI, so that the only way to view all registrations is via the \"$sign\" security-code flow (registration submission can remain Internet Identity-based).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add a $sign button in the top-left that prompts for a security code (000079) and, on success, shows a protected details view (teams registered count, WhatsApp number, players UID, payment screenshot) accessible to anyone with the code; no admin/principal required.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add a backend query method that returns all team registrations only when the provided security code matches \"000079\"; otherwise it must reject the request with an Unauthorized-style error message. This method must not require admin privileges and must not depend on the caller principal being an admin.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Add $sign security-code button to view registration details without admin/principal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,130 @@
+{
+  "kind": "build_request",
+  "title": "Add $sign security-code button to view registration details without admin/principal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Replace the current admin login entry point in the top-left header with a \"$sign\" button that opens a security-code dialog (no Internet Identity requirement for this dialog).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a $sign button in left corner when click the button firstly needed a security code (000079  take security code)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header top-left shows a button labeled \"$sign\" (or \"$ sign\"), not \"Admin Login\".",
+        "Clicking the button opens a dialog prompting for a security code.",
+        "The dialog and button work even if the user is not logged in with Internet Identity."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement security-code verification using the static security code \"000079\". On correct code entry, navigate to a protected details view; on incorrect entry, show an English error message and do not navigate.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "(000079  take security code) ... Any one acces these when use correct security code. No admin involved or principal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Entering \"000079\" unlocks access to the details view within the current session.",
+        "Entering an incorrect code shows an English error (e.g., \"Access denied: invalid security code\").",
+        "No Internet Identity principal/admin state is checked or required for this access flow."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a backend query method that returns all team registrations only when the provided security code matches \"000079\"; otherwise it must reject the request with an Unauthorized-style error message. This method must not require admin privileges and must not depend on the caller principal being an admin.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "open in detail file like how many team registered, whatsapp number,players uid, payment screenshot. Any one acces these when use correct security code. No admin involved or principal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a new query that accepts a security code and returns `[TeamRegistration]` when the code equals \"000079\".",
+        "When the code is wrong, the backend traps with a clear error message containing \"Unauthorized\" or \"Access denied\".",
+        "Calling the new method does not require `#admin` permission and does not use `authenticateAdmin`."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a new protected details page/view that shows: (1) total number of teams registered, and (2) a list of registrations including WhatsApp number, player UIDs, and payment screenshot preview (using the existing screenshot viewer behavior).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "open in detail file like how many team registered, whatsapp number,players uid, payment screenshot."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Details view displays a visible total count of registered teams.",
+        "Each registration entry shows team name, WhatsApp number, player UIDs, and a way to view the payment screenshot image.",
+        "Payment screenshot opens in a larger preview (dialog or equivalent) similar to the existing table behavior.",
+        "If there are zero registrations, the view shows an English empty-state message."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Wire the frontend details view to the new backend security-code registrations query via a React Query hook, with loading and error states. Ensure that the \"Access denied\" error from the backend is displayed in English.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Any one acces these when use correct security code."
+        ]
+      },
+      "acceptanceCriteria": [
+        "When navigating to the details view after entering a correct code, the app fetches registrations using the new backend query and renders them.",
+        "While fetching, the UI shows a loading indicator.",
+        "If the backend rejects due to invalid/missing code, the UI shows an English error message that includes \"Access denied\"."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Remove/disable the existing admin/principal-based routing for viewing all registrations in the main UI, so that the only way to view all registrations is via the \"$sign\" security-code flow (registration submission can remain Internet Identity-based).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "No admin involved or principal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app no longer routes users to the existing \"Admin Dashboard\" view via an admin-authenticated flag.",
+        "No UI element asks the user to \"sign in with Internet Identity before using Admin Login\" for the \"$sign\" flow.",
+        "Team registration submission flow still works as before for authenticated users."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain single-actor (all logic in backend/main.mo).",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for all user-facing messages and labels."
+  ],
+  "nonGoals": [
+    "Implementing an admin system, admin principals, or any admin management UI.",
+    "Adding third-party auth providers; only the existing Internet Identity flow remains for team registration.",
+    "Persisting the security-code unlock across devices/users beyond the current session (unless already supported by existing app patterns)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
